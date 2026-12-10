@@ -12,15 +12,12 @@ Workshop: Friday, December 11, 2026 (AEDT), Sydney.
 |---|---|---|---|---|
 | Talk 1 (09:10) | Graham Neubig (online) | yes | yes | missing |
 | Talk 2 (10:40) | Chelsea Finn (online) | yes | missing | missing |
-| Talk 3 (11:05) | Ying Liu | missing* | missing* | missing |
+| Talk 3 (11:05) | Darvin Yi | yes | yes | missing |
 | Talk 4 (13:00) | Bo Li | yes | yes | yes |
-| Talk 5 (14:30) | Yuandong Tian | missing | missing | missing |
-| UNMATCHED | "Darvin" (who is this?) | yes | yes | missing |
+| Talk 5 (14:30) | Yuandong Tian | yes | missing | missing |
 
-*Ying Liu's previously announced title (from the site, Nov 2026):
-"Environments Are the New Data: Building Verifiable Environments and
-Training Agents at Scale". No abstract on file; awaiting confirmation
-that the title still stands.
+Ying Liu (Scale AI) was replaced by Darvin Yi (Scale AI) for Talk 3 in
+the Dec 2026 program update on main.
 
 ## Talk 1: Graham Neubig (Carnegie Mellon University, online)
 
@@ -49,13 +46,27 @@ wall-clock time compared to single-agent systems.
 
 **Bio:** missing
 
-## Talk 3: Ying Liu (Scale AI)
+## Talk 3: Darvin Yi (Scale AI)
 
-**Title:** not received in this round; previously announced as
-"Environments Are the New Data: Building Verifiable Environments and
-Training Agents at Scale"
+**Title:** Introducing RSI-Bench
 
-**Abstract:** missing
+**Abstract:** Recursive self-improvement requires AI systems that can
+carry out AI research. This includes proposing a change to a model or
+training pipeline, testing it, judging whether it worked, and repeating
+that cycle again and again. RSI Bench measures this directly with 45
+open-ended research tasks contributed by 50+ researchers across ten areas
+of model development, from pre-training and architecture to inference,
+evaluation and alignment. Each task gives an agent a working baseline, a
+validation script and up to 12 H100-hours; a separate grader scores the
+submission on held-out data, and every task passes red-team trials before
+it enters. Across 13 frontier models and 1,749 attempts, the best model
+closes about 30% of the gap between baseline and theoretical best; on the
+26 tasks with October results, the best score rose from 18 to 28 points
+in two months. Trajectory analysis reveals agents change methods rather
+than tune knobs, but their validation results overstate the hidden test,
+weaker models stop early because they wrongly judge the work done, and
+most failures are research judgment (strategy, stopping, experiment
+design) rather than coding.
 
 **Bio:** missing
 
@@ -114,35 +125,8 @@ including Nature, Wired, Fortune, and New York Times.
 
 ## Talk 5: Yuandong Tian (Recursive)
 
-**Title:** missing
+**Title:** AI Building AI: Progress Toward Recursive Self-Improvement
 
 **Abstract:** missing
-
-**Bio:** missing
-
-## UNMATCHED ENTRY: "Darvin"
-
-Received 2026-12-10 as "For Darvin". No speaker by this name is in the
-program; needs matching to a slot (or a new speaker?) before use.
-
-**Title:** Introducing RSI-Bench
-
-**Abstract:** Recursive self-improvement requires AI systems that can
-carry out AI research. This includes proposing a change to a model or
-training pipeline, testing it, judging whether it worked, and repeating
-that cycle again and again. RSI Bench measures this directly with 45
-open-ended research tasks contributed by 50+ researchers across ten areas
-of model development, from pre-training and architecture to inference,
-evaluation and alignment. Each task gives an agent a working baseline, a
-validation script and up to 12 H100-hours; a separate grader scores the
-submission on held-out data, and every task passes red-team trials before
-it enters. Across 13 frontier models and 1,749 attempts, the best model
-closes about 30% of the gap between baseline and theoretical best; on the
-26 tasks with October results, the best score rose from 18 to 28 points
-in two months. Trajectory analysis reveals agents change methods rather
-than tune knobs, but their validation results overstate the hidden test,
-weaker models stop early because they wrongly judge the work done, and
-most failures are research judgment (strategy, stopping, experiment
-design) rather than coding.
 
 **Bio:** missing
