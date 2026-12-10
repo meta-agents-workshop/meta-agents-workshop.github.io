@@ -136,3 +136,8 @@ section.asri { padding:110px 128px 80px; background:#FFFFFF; color:#152E2B; disp
 .arow { flex:1; display:flex; align-items:center; justify-content:space-between; gap:72px; }
 .arow .abody { flex:1; }
 .aqr { width:400px; height:400px; flex:none; fill:#004D2A; }
+.crow { display:flex; align-items:center; gap:96px; }
+.clist { flex:1; }
+.cqr { flex:none; display:flex; flex-direction:column; align-items:center; gap:18px; }
+.dqr { width:340px; height:340px; fill:#0B4A30; }
+.cqr p { font-size:26px; font-weight:600; color:#DCEBE3; }
