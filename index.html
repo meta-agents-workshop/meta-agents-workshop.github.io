@@ -34,22 +34,26 @@
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
 
     /*
-      HERO. A hand-built CSS placeholder (harbour-dusk gradient in the logo's
-      palette) behind the workshop badge. If a commissioned illustration ever
-      arrives, replace the two gradient layers below with:
-        background: url(assets/hero.png) center bottom / cover no-repeat;
-      keep the last gradient stop of the art converging to var(--night) at the
-      bottom edge so the Overview section continues the image invisibly,
-      then delete the .hero-placeholder-art block.
+      HERO. Flat paper backdrop with a faint line-drawn Sydney strip along the
+      bottom (same hand as the finale drawing), dissolving into the dark
+      Overview section through the ::after band.
     */
     .hero {
       position: relative;
       height: 100vh; height: 100svh;
       min-height: 580px;
-      background:
-        radial-gradient(120% 90% at 76% 24%, rgba(249, 226, 176, 0.5) 0%, rgba(249, 226, 176, 0) 55%),
-        linear-gradient(180deg, #b9d8cf 0%, #d8e6d8 32%, #efe3c6 56%, #74a294 76%, #27565a 90%, #0f3238 100%);
+      background: var(--paper);
       overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 170px;
+      background: linear-gradient(180deg, rgba(15, 50, 56, 0) 0%, rgba(15, 50, 56, 0.45) 60%, #0f3238 100%);
+      pointer-events: none;
+    }
+    .hero-strip {
+      position: absolute; z-index: 1; left: 0; right: 0; bottom: 120px;
+      width: 100%; height: auto; color: rgba(29, 92, 99, 0.4);
+      pointer-events: none;
     }
     .h-logo {
       width: clamp(104px, 13vw, 148px); height: auto; border-radius: 50%;
@@ -69,31 +73,30 @@
     .hero h1 {
       font-family: var(--disp); font-weight: 700; font-size: clamp(2.5rem, 4.9vw, 4.1rem);
       line-height: 1.04; margin: 0 0 14px; color: var(--teal);
-      text-shadow: 0 2px 18px rgba(247, 243, 232, 0.9);
     }
     .h-sub {
       font-family: var(--disp); font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-      color: var(--bronze); margin: 0 0 22px; text-shadow: 0 2px 14px rgba(247, 243, 232, 0.85);
+      color: var(--bronze); margin: 0 0 22px;
     }
     .h-lede {
-      font-size: 1.12rem; color: #24444b; font-weight: 500; max-width: 590px;
-      text-shadow: 0 1px 12px rgba(247, 243, 232, 0.8); margin: 0 auto 28px;
+      font-size: 1.12rem; color: #35504f; font-weight: 500; max-width: 590px;
+      margin: 0 auto 28px;
     }
     .h-meta {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px;
       font-weight: 600; font-size: 1rem; margin: 0 0 26px;
     }
-    .h-meta span { display: inline-flex; align-items: center; gap: 9px; color: #fdf8ee; text-shadow: 0 1px 10px rgba(15, 50, 56, 0.55); }
-    .h-meta svg { flex: none; color: var(--gold); filter: drop-shadow(0 1px 4px rgba(15, 50, 56, 0.45)); }
+    .h-meta span { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
+    .h-meta svg { flex: none; color: var(--bronze); }
     .h-actions { margin-bottom: 16px; }
     .btn {
       display: inline-block; font-family: var(--disp); font-weight: 600; font-size: 1.05rem;
       padding: 13px 32px; border-radius: 999px; margin: 0 6px 10px; transition: transform .14s ease;
     }
     .btn:hover { transform: scale(1.05); text-decoration: none; }
-    .btn-e { background: var(--bronze); color: #fff; box-shadow: 0 5px 0 #7a561f; }
-    .btn-i { background: var(--teal); color: #fff; box-shadow: 0 5px 0 #133f45; }
-    .h-deadline { font-weight: 600; font-size: 0.92rem; color: #d8e4d6; text-shadow: 0 1px 8px rgba(15, 50, 56, 0.55); margin: 0; }
+    .btn-e { background: var(--bronze); color: #fff; box-shadow: 0 2px 10px rgba(122, 86, 31, 0.35); }
+    .btn-i { background: var(--teal); color: #fff; box-shadow: 0 2px 10px rgba(15, 50, 56, 0.3); }
+    .h-deadline { font-weight: 600; font-size: 0.92rem; color: #c3d6cc; margin: 0; }
     .scroll-cue {
       position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%);
       color: #e8e2cf; opacity: 0.92;
@@ -104,16 +107,10 @@
       50% { transform: translateX(-50%) translateY(9px); }
     }
     @media (max-width: 880px) {
-      /* Movie-poster treatment: tinted scrim, light text, centered. */
-      .hero { height: auto; min-height: 100svh; padding: 84px 0; }
-      .hero::before {
-        content: ""; position: absolute; inset: 0; z-index: 1;
-        background: linear-gradient(180deg, rgba(15,50,56,0.52) 0%, rgba(15,50,56,0.38) 45%, rgba(15,50,56,0.66) 100%);
-      }
+      .hero { height: auto; min-height: 100svh; padding: 64px 0 150px; }
       .hero-inner { padding-top: 0; }
-      .hero h1 { color: #f4f0e0; text-shadow: 0 2px 16px rgba(15, 50, 56, 0.85); }
-      .h-sub { color: var(--gold); text-shadow: 0 2px 12px rgba(15, 50, 56, 0.85); }
-      .h-lede { color: #dfe8de; text-shadow: 0 1px 10px rgba(15, 50, 56, 0.7); }
+      .hero-strip { bottom: 100px; width: 200%; left: 50%; transform: translateX(-50%); }
+      .h-deadline { color: var(--soft); }
     }
 
     section { padding: 60px 0; }
@@ -218,6 +215,30 @@
 </head>
 <body>
   <section class="hero">
+    <svg class="hero-strip" viewBox="0 0 1200 175" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+      <!-- left cluster: skyline and Sydney Tower -->
+      <path d="M 40 150 L 40 100 L 84 100 L 84 150" />
+      <path d="M 49 112 L 75 112 M 49 124 L 75 124 M 49 136 L 75 136" />
+      <path d="M 96 150 L 96 72 L 136 72 L 136 150 M 116 72 L 116 58" />
+      <path d="M 104 86 L 128 86 M 104 100 L 128 100 M 104 114 L 128 114" />
+      <path d="M 176 150 L 179 48 M 189 150 L 186 48" />
+      <path d="M 179 48 L 167 42 L 166 28 L 174 18 L 194 18 L 202 28 L 201 42 L 189 48 M 167 38 L 201 38 M 168 28 L 200 28 M 184 18 L 184 4" />
+      <path d="M 214 150 L 214 90 L 256 90 L 256 150" />
+      <path d="M 223 102 L 247 102 M 223 116 L 247 116 M 223 130 L 247 130" />
+      <path d="M 30 150 L 300 150" />
+      <path d="M 60 162 L 140 162 M 190 160 L 280 160" />
+      <!-- right cluster: ferris wheel, tugboat, birds -->
+      <path d="M 1000 64 a 40 40 0 1 0 0.1 0 M 1000 99 a 4.5 4.5 0 1 0 0.1 0" />
+      <path d="M 1000 99 L 1000 64 M 1004 102 L 1034 84 M 1004 106 L 1034 122 M 1000 108 L 1000 144 M 996 106 L 966 122 M 996 102 L 966 84" />
+      <path d="M 1000 108 L 984 150 M 1000 108 L 1016 150" />
+      <path d="M 1086 148 L 1092 136 L 1152 136 L 1160 148 L 1086 148" />
+      <path d="M 1106 136 L 1106 126 L 1136 126 L 1136 136 M 1112 131 L 1118 131 M 1124 131 L 1130 131" />
+      <path d="M 1128 126 L 1128 118 L 1135 118 L 1135 126 M 1133 110 a 3 3 0 1 0 0.1 0" />
+      <path d="M 930 54 Q 937 46 944 54 Q 951 46 958 54 M 974 38 Q 980 31 986 38 Q 992 31 998 38" />
+      <path d="M 1178 120 Q 1179 126 1185 127 Q 1179 128 1178 134 Q 1177 128 1171 127 Q 1177 126 1178 120" />
+      <path d="M 940 150 L 1170 150" />
+      <path d="M 960 162 L 1040 162 M 1080 160 L 1160 160" />
+    </svg>
     <div class="hero-inner">
       <div class="h-card">
         <img class="h-logo" src="assets/img/meta-agents-logo.jpg" alt="Meta-Agents Workshop logo: a kangaroo coach with a joey and its checklist" />
