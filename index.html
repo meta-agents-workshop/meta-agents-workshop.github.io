@@ -55,6 +55,17 @@
       width: 100%; height: auto; color: rgba(29, 92, 99, 0.4);
       pointer-events: none;
     }
+    .hero-strip g, .hero-strip path { transform-box: fill-box; transform-origin: 50% 50%; }
+    .hs-wheel { animation: hs-spin 48s linear infinite; }
+    @keyframes hs-spin { to { transform: rotate(360deg); } }
+    .hs-boat { animation: hs-sail 16s ease-in-out infinite; }
+    @keyframes hs-sail { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-24px, -2px); } }
+    .hs-smoke { animation: hs-puff 5s ease-in-out infinite; }
+    @keyframes hs-puff { 0%, 100% { opacity: 0.25; } 40% { opacity: 0.9; } }
+    .hs-birds { animation: hs-float 7s ease-in-out infinite; }
+    @keyframes hs-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .hs-spark { animation: hs-twinkle 3.4s ease-in-out infinite; }
+    @keyframes hs-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
     .h-logo {
       display: block; width: clamp(104px, 13vw, 148px); height: auto; border-radius: 50%;
       box-shadow: 0 8px 28px rgba(15, 50, 56, 0.28); margin: 0 auto 20px;
@@ -131,6 +142,7 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .scroll-cue { animation: none; }
+      .hs-wheel, .hs-boat, .hs-smoke, .hs-birds, .hs-spark { animation: none; }
     }
     .stitle { font-family: var(--disp); font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.5rem); text-align: center; margin: 0 0 10px; color: var(--ink); }
     .divider { display: block; width: 170px; margin: 0 auto 38px; height: auto; opacity: 0.9; }
@@ -226,14 +238,19 @@
       <path d="M 30 150 L 300 150" />
       <path d="M 60 162 L 140 162 M 190 160 L 280 160" />
       <!-- right cluster: ferris wheel, tugboat, birds -->
-      <path d="M 1000 64 a 40 40 0 1 0 0.1 0 M 1000 99 a 4.5 4.5 0 1 0 0.1 0" />
-      <path d="M 1000 99 L 1000 64 M 1004 102 L 1034 84 M 1004 106 L 1034 122 M 1000 108 L 1000 144 M 996 106 L 966 122 M 996 102 L 966 84" />
+      <g class="hs-wheel">
+        <path d="M 1000 64 a 40 40 0 1 0 0.1 0 M 1000 99 a 4.5 4.5 0 1 0 0.1 0" />
+        <path d="M 1000 99 L 1000 64 M 1004 102 L 1034 84 M 1004 106 L 1034 122 M 1000 108 L 1000 144 M 996 106 L 966 122 M 996 102 L 966 84" />
+      </g>
       <path d="M 1000 108 L 984 150 M 1000 108 L 1016 150" />
-      <path d="M 1086 148 L 1092 136 L 1152 136 L 1160 148 L 1086 148" />
-      <path d="M 1106 136 L 1106 126 L 1136 126 L 1136 136 M 1112 131 L 1118 131 M 1124 131 L 1130 131" />
-      <path d="M 1128 126 L 1128 118 L 1135 118 L 1135 126 M 1133 110 a 3 3 0 1 0 0.1 0" />
-      <path d="M 930 54 Q 937 46 944 54 Q 951 46 958 54 M 974 38 Q 980 31 986 38 Q 992 31 998 38" />
-      <path d="M 1178 120 Q 1179 126 1185 127 Q 1179 128 1178 134 Q 1177 128 1171 127 Q 1177 126 1178 120" />
+      <g class="hs-boat">
+        <path d="M 1086 148 L 1092 136 L 1152 136 L 1160 148 L 1086 148" />
+        <path d="M 1106 136 L 1106 126 L 1136 126 L 1136 136 M 1112 131 L 1118 131 M 1124 131 L 1130 131" />
+        <path d="M 1128 126 L 1128 118 L 1135 118 L 1135 126" />
+        <path class="hs-smoke" d="M 1133 110 a 3 3 0 1 0 0.1 0 M 1140 101 a 2.2 2.2 0 1 0 0.1 0" />
+      </g>
+      <path class="hs-birds" d="M 930 54 Q 937 46 944 54 Q 951 46 958 54 M 974 38 Q 980 31 986 38 Q 992 31 998 38" />
+      <path class="hs-spark" d="M 1178 120 Q 1179 126 1185 127 Q 1179 128 1178 134 Q 1177 128 1171 127 Q 1177 126 1178 120" />
       <path d="M 940 150 L 1170 150" />
       <path d="M 960 162 L 1040 162 M 1080 160 L 1160 160" />
     </svg>
