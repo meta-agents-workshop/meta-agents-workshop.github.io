@@ -9,9 +9,10 @@ Site for the NeurIPS 2026 Workshop on Responsible Use of Meta-Agents
 Plain HTML/CSS/JS static site, no build step. Each page is self-contained
 with inline styles and scripts.
 
-- `index.html`: the production page. Full-viewport hero, dark Overview +
-  Speakers section, dawn gradient into light CFP/Dates/Schedule/Organizers,
-  scroll-driven Sydney line-drawing finale, footer with contact info.
+- `index.html`: the production page. Full-viewport hero, sticky section nav,
+  dark Schedule + Speakers section, dawn gradient into light
+  Overview/CFP/Dates/Organizers, scroll-driven Sydney line-drawing finale,
+  footer with contact info.
 - `variants/`: design-exploration mockups. Published only under `/dev/`;
   excluded from the production build. Keep the content in every variant in
   sync with `index.html` so comparisons are purely visual.
