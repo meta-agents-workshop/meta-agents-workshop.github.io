@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Managing Agents that Manage Agents · NeurIPS 2026 Workshop</title>
+  <meta name="description" content="A NeurIPS 2026 workshop on the responsible use of meta-agents: higher-order agents that build, optimize, and supervise other agents. Sydney, Australia, December 11, 2026." />
+  <meta name="keywords" content="meta-agents, agentic AI, automated agent design, self-improvement, compound AI systems, meta-learning, NeurIPS 2026" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Managing Agents that Manage Agents · NeurIPS 2026 Workshop" />
+  <meta property="og:description" content="A NeurIPS 2026 workshop on the responsible use of meta-agents. Sydney, Australia, December 11, 2026." />
+  <meta property="og:image" content="https://meta-agents-workshop.github.io/assets/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Managing Agents that Manage Agents · NeurIPS 2026 Workshop" />
+  <meta name="twitter:description" content="A NeurIPS 2026 workshop on the responsible use of meta-agents. Sydney, Australia, December 11, 2026." />
+  <meta name="twitter:image" content="https://meta-agents-workshop.github.io/assets/social-card.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="fav-32.png" />
+  <link rel="apple-touch-icon" href="fav-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f3e8; --ink: #1e3a40; --soft: #58696b; --line: #ded8c4;
+      --night: #0f3238; --teal: #1d5c63; --bronze: #a5762d; --gold: #d9ad63;
+      --maxw: 1060px;
+      --disp: 'Fraunces', serif; --sans: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.68; -webkit-font-smoothing: antialiased; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+    /*
+      HERO. Flat paper backdrop with a faint line-drawn Sydney strip along the
+      bottom (same hand as the finale drawing), dissolving into the dark
+      Overview section through the ::after band.
+    */
+    .hero {
+      position: relative;
+      height: 100vh; height: 100svh;
+      min-height: 580px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 170px;
+      background: linear-gradient(180deg, rgba(15, 50, 56, 0) 0%, rgba(15, 50, 56, 0.45) 60%, #0f3238 100%);
+      pointer-events: none;
+    }
+    .hero-strip {
+      position: absolute; z-index: 1; left: 0; right: 0; bottom: 120px;
+      width: 100%; height: auto; color: rgba(29, 92, 99, 0.4);
+      pointer-events: none;
+    }
+    .h-logo {
+      width: clamp(104px, 13vw, 148px); height: auto; border-radius: 50%;
+      box-shadow: 0 8px 28px rgba(15, 50, 56, 0.28); margin-bottom: 20px;
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 12vh 28px 0; padding-top: 12svh;
+      height: 100%; display: flex; flex-direction: column; justify-content: flex-start;
+      align-items: center; text-align: center;
+    }
+    .h-card { max-width: 780px; }
+    .h-chip {
+      display: inline-block; font-family: var(--disp); font-weight: 600; font-size: 0.92rem;
+      letter-spacing: 0.04em; background: var(--teal); color: #fff;
+      padding: 6px 20px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: var(--disp); font-weight: 700; font-size: clamp(2.5rem, 4.9vw, 4.1rem);
+      line-height: 1.04; margin: 0 0 14px; color: var(--teal);
+    }
+    .h-sub {
+      font-family: var(--disp); font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      color: var(--bronze); margin: 0 0 22px;
+    }
+    .h-lede {
+      font-size: 1.12rem; color: #35504f; font-weight: 500; max-width: 590px;
+      margin: 0 auto 28px;
+    }
+    .h-meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px;
+      font-weight: 600; font-size: 1rem; margin: 0 0 26px;
+    }
+    .h-meta span { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); }
+    .h-meta svg { flex: none; color: var(--bronze); }
+    .h-actions { margin-bottom: 16px; }
+    .btn {
+      display: inline-block; font-family: var(--disp); font-weight: 600; font-size: 1.05rem;
+      padding: 13px 32px; border-radius: 999px; margin: 0 6px 10px; transition: transform .14s ease;
+    }
+    .btn:hover { transform: scale(1.05); text-decoration: none; }
+    .btn-e { background: var(--bronze); color: #fff; box-shadow: 0 2px 10px rgba(122, 86, 31, 0.35); }
+    .btn-i { background: var(--teal); color: #fff; box-shadow: 0 2px 10px rgba(15, 50, 56, 0.3); }
+    .h-deadline { font-weight: 600; font-size: 0.92rem; color: #c3d6cc; margin: 0; }
+    .scroll-cue {
+      position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%);
+      color: #e8e2cf; opacity: 0.92;
+      animation: cue-bob 1.7s ease-in-out infinite;
+    }
+    @keyframes cue-bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(9px); }
+    }
+    @media (max-width: 880px) {
+      .hero { height: auto; min-height: 100svh; padding: 64px 0 150px; }
+      .hero-inner { padding-top: 0; }
+      .hero-strip { bottom: 100px; width: 200%; left: 50%; transform: translateX(-50%); }
+      .h-deadline { color: var(--soft); }
+    }
+
+    section { padding: 60px 0; }
+    .night { background: var(--night); color: #cfe0d6; }
+    .night section { padding: 44px 0; }
+    .night .stitle { color: #f1eee2; }
+    .night .ov { color: #c9dcd2; }
+    .night a { color: #9fd3c2; }
+    .dawn {
+      height: 320px;
+      background: linear-gradient(180deg, #0f3238 0%, #1e565c 32%, #6f9f90 58%, #d9ddc0 78%, #efe8d2 90%, var(--paper) 100%);
+    }
+    section.tinted {
+      background: linear-gradient(180deg, rgba(235,229,204,0) 0%, #ebe5cc 22%, #ebe5cc 78%, rgba(235,229,204,0) 100%);
+      padding: 86px 0;
+    }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-cue { animation: none; }
+    }
+    .stitle { font-family: var(--disp); font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.5rem); text-align: center; margin: 0 0 10px; color: var(--ink); }
+    .divider { display: block; width: 170px; margin: 0 auto 38px; height: auto; opacity: 0.9; }
+    .ov { font-size: 1.05rem; margin: 0 0 20px; }
+    .hl {
+      padding: 1px 8px; border: 1.5px solid var(--bronze); border-radius: 9px;
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .night .hl { color: #f0ddb8; }
+    .narrow { max-width: 780px; margin: 0 auto; text-align: left; }
+    .c-h3 { margin: 38px 0 10px; font-size: 1.35rem; font-weight: 600; font-family: var(--disp); }
+    .c-h4 { margin: 24px 0 4px; font-size: 1rem; font-weight: 700; color: var(--teal); }
+    .c-p { margin: 6px 0 14px; }
+    .c-topic { margin: 4px 0 16px; color: #494d60; }
+    .c-guide { list-style: none; padding: 0; margin: 8px 0 20px; }
+    .c-guide li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .people { display: flex; flex-wrap: wrap; gap: 26px 24px; justify-content: center; margin-top: 36px; }
+    .person { width: 232px; text-align: center; }
+    .avatar { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; border: 3px solid var(--teal); }
+    .p-name { font-weight: 700; font-family: var(--disp); font-size: 1.06rem; }
+    .p-name a { color: inherit; }
+    .p-affil { font-size: 0.86rem; color: var(--soft); }
+    .p-bio { font-size: 0.84rem; color: var(--soft); line-height: 1.5; margin: 8px 0 0; }
+    #speakers .narrow { max-width: 1040px; }
+    #speakers .person {
+      width: 240px; padding: 24px 16px 20px;
+      background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px;
+    }
+    #speakers .avatar { width: 124px; height: 124px; border: 3px solid var(--gold); box-shadow: 0 0 0 6px rgba(217, 173, 99, 0.14); }
+    #speakers .p-name { color: #f1eee2; }
+    #speakers .p-name a { color: inherit; }
+    #speakers .p-affil, #speakers .p-bio { color: #a9a4c4; }
+    .p-role { font-family: var(--disp); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+    .p-tent { color: #cfa36a; }
+    .c-note { font-style: italic; font-size: 0.9rem; color: var(--soft); margin-top: 16px; text-align: center; }
+    .c-center { text-align: center; }
+    #organizers .narrow { max-width: 1040px; }
+
+    .dates-list { max-width: 600px; margin: 0 auto; }
+    .dates-list li { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+    .dates-list .d-val { color: var(--bronze); font-family: var(--disp); text-align: right; }
+
+    .sched-scroll { overflow-x: auto; margin-top: 8px; }
+    .sched { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.95rem; }
+    .sched th {
+      font-family: var(--disp); font-weight: 600; text-align: left; padding: 10px 14px;
+      border-bottom: 2px solid var(--ink); white-space: nowrap;
+    }
+    .sched td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .sched td.time { white-space: nowrap; font-weight: 600; color: var(--teal); }
+    .sched .poster-row td { background: #dfeae2; }
+    .sched .break-row td { background: #f2ead0; }
+    .sched details summary { cursor: pointer; color: var(--teal); font-weight: 600; font-size: 0.9em; }
+    .sched ul { margin: 6px 0 0; padding-left: 18px; }
+    .sched ul li { padding: 2px 0; }
+    .sched .talk-abs { font-size: 0.9em; color: var(--soft); margin: 8px 0 0; }
+
+    .sponsor-block { margin-top: 64px; text-align: center; }
+    .sponsor-block h3 { font-family: var(--disp); font-weight: 600; font-size: 1.15rem; margin: 0 0 18px; color: var(--soft); }
+    .sponsor-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 48px; }
+    .sponsor-block img { height: 58px; width: auto; max-width: 220px; object-fit: contain; }
+
+    .finale-sec { height: 170vh; height: 170svh; position: relative; background: var(--paper); }
+    .finale-pin {
+      position: sticky; top: 22vh; top: 22svh; height: 56vh; height: 56svh; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .finale-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; text-align: center; width: 100%; }
+    .finale-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .finale-svg path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.88; }
+    .finale-cap { font-family: var(--disp); font-weight: 600; font-size: 1.12rem; color: var(--soft); margin: 16px 0 0; }
+
+    footer.foot { background: #14444b; color: #d5e4da; text-align: center; padding: 54px 24px; }
+    footer.foot .t { font-family: var(--disp); font-weight: 700; font-size: 1.5rem; color: #fff; }
+    footer.foot .s { font-size: 0.9rem; margin-top: 8px; color: #a8c6bb; }
+    footer.foot .reach { font-size: 0.95rem; color: #c2d8cc; margin: 26px auto 4px; line-height: 1.9; }
+    footer.foot .reach a, footer.foot .soc a { color: var(--gold); font-weight: 700; }
+    footer.foot .soc { font-size: 0.9rem; color: #a8c6bb; margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <svg class="hero-strip" viewBox="0 0 1200 175" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+      <!-- left cluster: skyline and Sydney Tower -->
+      <path d="M 40 150 L 40 100 L 84 100 L 84 150" />
+      <path d="M 49 112 L 75 112 M 49 124 L 75 124 M 49 136 L 75 136" />
+      <path d="M 96 150 L 96 72 L 136 72 L 136 150 M 116 72 L 116 58" />
+      <path d="M 104 86 L 128 86 M 104 100 L 128 100 M 104 114 L 128 114" />
+      <path d="M 176 150 L 179 48 M 189 150 L 186 48" />
+      <path d="M 179 48 L 167 42 L 166 28 L 174 18 L 194 18 L 202 28 L 201 42 L 189 48 M 167 38 L 201 38 M 168 28 L 200 28 M 184 18 L 184 4" />
+      <path d="M 214 150 L 214 90 L 256 90 L 256 150" />
+      <path d="M 223 102 L 247 102 M 223 116 L 247 116 M 223 130 L 247 130" />
+      <path d="M 30 150 L 300 150" />
+      <path d="M 60 162 L 140 162 M 190 160 L 280 160" />
+      <!-- right cluster: ferris wheel, tugboat, birds -->
+      <path d="M 1000 64 a 40 40 0 1 0 0.1 0 M 1000 99 a 4.5 4.5 0 1 0 0.1 0" />
+      <path d="M 1000 99 L 1000 64 M 1004 102 L 1034 84 M 1004 106 L 1034 122 M 1000 108 L 1000 144 M 996 106 L 966 122 M 996 102 L 966 84" />
+      <path d="M 1000 108 L 984 150 M 1000 108 L 1016 150" />
+      <path d="M 1086 148 L 1092 136 L 1152 136 L 1160 148 L 1086 148" />
+      <path d="M 1106 136 L 1106 126 L 1136 126 L 1136 136 M 1112 131 L 1118 131 M 1124 131 L 1130 131" />
+      <path d="M 1128 126 L 1128 118 L 1135 118 L 1135 126 M 1133 110 a 3 3 0 1 0 0.1 0" />
+      <path d="M 930 54 Q 937 46 944 54 Q 951 46 958 54 M 974 38 Q 980 31 986 38 Q 992 31 998 38" />
+      <path d="M 1178 120 Q 1179 126 1185 127 Q 1179 128 1178 134 Q 1177 128 1171 127 Q 1177 126 1178 120" />
+      <path d="M 940 150 L 1170 150" />
+      <path d="M 960 162 L 1040 162 M 1080 160 L 1160 160" />
+    </svg>
+    <div class="hero-inner">
+      <div class="h-card">
+        <img class="h-logo" src="../../assets/img/meta-agents-logo.jpg" alt="Meta-Agents Workshop logo: a kangaroo coach with a joey and its checklist" />
+        <span class="h-chip">NeurIPS 2026 Workshop</span>
+        <h1>Managing Agents<br />that Manage Agents</h1>
+        <p class="h-sub">Workshop on Responsible Use of Meta-Agents</p>
+        <p class="h-lede">Meta-agents are increasingly used to train, manage, and supervise other agents, and even people. How do we ensure this capability develops responsibly?</p>
+        <p class="h-meta">
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Friday, December 11, 2026</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Sydney, Australia</span>
+        </p>
+        <div class="h-actions">
+          <a class="btn btn-e" href="#schedule">View the Schedule</a>
+          <a class="btn btn-i" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/Meta-Agents" target="_blank" rel="noopener">OpenReview</a>
+        </div>
+        <p class="h-deadline">Co-located with NeurIPS 2026 at the ICC Sydney</p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to overview">
+      <svg width="34" height="20" viewBox="0 0 34 20" fill="none" aria-hidden="true"><path d="M3 3 L17 16 L31 3" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <div class="night">
+  <section id="about">
+    <div class="wrap reveal">
+      <h2 class="stitle">Overview</h2>
+      <svg class="divider" viewBox="0 0 170 22" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="85" cy="11" r="7" fill="none" stroke="#d9ad63" stroke-width="2.2"/><circle cx="85" cy="11" r="2.6" fill="#d9ad63" stroke="none"/><path d="M 20 11 L 70 11 M 100 11 L 150 11" stroke="#5c8f89" stroke-width="2.2" stroke-dasharray="1 8"/><path d="M 20 7 L 20 15 M 150 7 L 150 15" stroke="#5c8f89" stroke-width="2.2"/></g></svg>
+      <div class="narrow">
+        <p class="ov">Most agentic systems today rely on manual design for their training, harnesses, and goals. As models grow more capable, new systems are emerging to automate this. AlphaEvolve writes and tests its own programs; GEPA and Meta-Harness use agents to optimize the trajectories of other agents, beating reinforcement learning at a fraction of the cost. We call these higher-order agents that build, optimize, and supervise other agents <span class="hl">meta-agents</span>.</p>
+        <p class="ov">Meta-agents will likely play an increasingly central role in how agentic systems are used and developed. Yet discourse on them stays dispersed across separate communities, from meta-learning to reinforcement learning to systems research. A systematic, interdisciplinary view is needed to address their potential for both use and misuse, convening core figures from these subfields alongside researchers in AI and organizational science.</p>
+        <p class="ov">The shift from manual to automated agent design raises open <span class="hl">technical problems</span>. A meta-agent can design the harness, train the agent system, and enable continual learning and self-improvement. When does a discovered or self-improved design actually generalize, and which optimization methods and learning signals improve a meta-agent's capabilities?</p>
+        <p class="ov">As capabilities scale, societal impact needs careful oversight. A meta-agent acts like a manager, decomposing objectives and assigning tasks to worker agents, so a misaligned one can spawn and coordinate swarms of subordinate agents toward the wrong goal. Meta-agents can also manage humans, with risks of economic disruption and eroded autonomy. So every result raises the same question: <span class="hl">who evaluates and oversees an agent that builds or improves another agent, or itself?</span> The workshop covers the full lifecycle, design, training, evaluation, deployment, and oversight, and every submission carries a responsible-use statement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <div class="wrap reveal">
+      <h2 class="stitle">Speakers &amp; Panelists</h2>
+      <svg class="divider" viewBox="0 0 170 22" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="85" cy="11" r="7" fill="none" stroke="#d9ad63" stroke-width="2.2"/><circle cx="85" cy="11" r="2.6" fill="#d9ad63" stroke="none"/><path d="M 20 11 L 70 11 M 100 11 L 150 11" stroke="#5c8f89" stroke-width="2.2" stroke-dasharray="1 8"/><path d="M 20 7 L 20 15 M 150 7 L 150 15" stroke="#5c8f89" stroke-width="2.2"/></g></svg>
+      <div class="narrow">
+        <div class="people">
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/graham_neubig.jpg" alt="Graham Neubig" /><div class="p-name"><a href="https://www.phontron.com/" target="_blank" rel="noopener">Graham Neubig</a></div><div class="p-affil">Carnegie Mellon University</div><div class="p-role">Speaker <span class="p-tent">(Online)</span></div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/finn.jpg" alt="Chelsea Finn" /><div class="p-name"><a href="https://ai.stanford.edu/~cbfinn/" target="_blank" rel="noopener">Chelsea Finn</a></div><div class="p-affil">Stanford University</div><div class="p-role">Speaker <span class="p-tent">(Online)</span></div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/jenny_zhang.jpg" alt="Jenny Zhang" /><div class="p-name"><a href="https://www.jennyzhangzt.com/" target="_blank" rel="noopener">Jenny Zhang</a></div><div class="p-affil">Recursive Superintelligence &amp; UBC</div><div class="p-role">Panelist</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/bo_li.jpg" alt="Bo Li" /><div class="p-name"><a href="https://aisecure.github.io/" target="_blank" rel="noopener">Bo Li</a></div><div class="p-affil">University of Illinois Urbana-Champaign</div><div class="p-role">Speaker</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/yuandong_tian.jpg" alt="Yuandong Tian" /><div class="p-name"><a href="https://yuandong-tian.com/" target="_blank" rel="noopener">Yuandong Tian</a></div><div class="p-affil">Recursive</div><div class="p-role">Speaker</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/chen_sun.jpg" alt="Chen Sun" /><div class="p-name"><a href="https://scholar.google.com/citations?user=Xvl3OLEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Chen Sun</a></div><div class="p-affil">Google DeepMind</div><div class="p-role">Panelist</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/darvin_yi.jpg" alt="Darvin Yi" style="object-position: center 25%;" /><div class="p-name">Darvin Yi</div><div class="p-affil">Scale AI</div><div class="p-role">Speaker</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/jess_bergs.jpg" alt="Jess Bergs" /><div class="p-name"><a href="https://www.jbergs.eu/" target="_blank" rel="noopener">Jess Bergs</a></div><div class="p-affil">UK AI Security Institute</div><div class="p-role">Panelist</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/rishi_bommasani.jpg" alt="Rishi Bommasani" /><div class="p-name"><a href="https://rishibommasani.github.io/" target="_blank" rel="noopener">Rishi Bommasani</a></div><div class="p-affil">Stanford HAI</div><div class="p-role">Panelist</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/speakers/yi_tay.jpg" alt="Yi Tay" style="object-position: center 42%;" /><div class="p-name"><a href="https://www.yitay.net/" target="_blank" rel="noopener">Yi Tay</a></div><div class="p-affil">Google DeepMind</div><div class="p-role">Panelist</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/advisors/manning.jpg" alt="Christopher D. Manning" /><div class="p-name"><a href="https://nlp.stanford.edu/~manning/" target="_blank" rel="noopener">Christopher D. Manning</a></div><div class="p-affil">Stanford University</div><div class="p-role">Moderator</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="dawn"></div>
+
+  <section id="cfp">
+    <div class="wrap reveal">
+      <h2 class="stitle">Call for Papers</h2>
+      <svg class="divider" viewBox="0 0 170 22" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="85" cy="11" r="7" fill="none" stroke="#a5762d" stroke-width="2.2"/><circle cx="85" cy="11" r="2.6" fill="#a5762d" stroke="none"/><path d="M 20 11 L 70 11 M 100 11 L 150 11" stroke="#1d5c63" stroke-width="2.2" stroke-dasharray="1 8"/><path d="M 20 7 L 20 15 M 150 7 L 150 15" stroke="#1d5c63" stroke-width="2.2"/></g></svg>
+      <div class="narrow">
+        <p class="c-p"><strong>Managing Agents that Manage Agents</strong> (NeurIPS 2026) invites submissions on architectures, algorithms, theory, empirical studies, benchmarks, and position papers about agents that design, optimize, supervise, train, or improve other agents. Submissions must present original, unpublished work that has not appeared at NeurIPS or other archival machine-learning venues.</p>
+
+        <h3 class="c-h3">Topics of Interest</h3>
+        <p class="c-p">We invite work across the topics below, capability first, then evaluation, oversight, and governance. Topics include but are not limited to:</p>
+        <h4 class="c-h4">1. Automated Design and Discovery of Agent Harnesses</h4>
+        <p class="c-topic">Most agent harnesses are still built by hand. We invite work on searching the space of agent architectures, tools, and harnesses (Meta Agent Search, automated harness design), and on telling when a discovered design generalizes past the tasks it was tuned on.</p>
+        <h4 class="c-h4">2. Optimization and Post-Training of Compound Agentic Systems</h4>
+        <p class="c-topic">Once an agent is more than one model call, the problem is optimizing the whole program. We seek work on optimizers for multi-module systems (DSPy, GEPA, Trace), credit assignment across modules, post-training of compound systems, inference-time search, and context optimization.</p>
+        <h4 class="c-h4">3. Self-Improvement and Open-Ended Evolution</h4>
+        <p class="c-topic">A meta-agent can point at itself. We welcome work on agents that rewrite their own code (the Darwin G&ouml;del Machine, self-taught optimizers), self-play and co-evolution, open-endedness, and honest analyses of how self-improving agents drift or game their own reward.</p>
+        <h4 class="c-h4">4. Evaluation and Benchmarks for Meta-Agents</h4>
+        <p class="c-topic">Does a discovered or self-improved agent actually generalize? We want benchmarks and tests for meta-level methods, the ones that answer this question rather than leaderboards that hide the failure cases.</p>
+        <h4 class="c-h4">5. Misalignment and Safety for Meta-Agents</h4>
+        <p class="c-topic">Making agent execution observable and auditable, red-teaming systems that act on other agents, and detecting reward gaming, over-optimization, and drift before a system acts on other agents at scale.</p>
+        <h4 class="c-h4">6. Governance and Human Oversight of Meta-Agents</h4>
+        <p class="c-topic">Rollback and halt controls a deployer can actually trigger, who signs off before a discovered agent ships, and how to govern agents that manage other agents, including perspectives from management science and other fields outside AI.</p>
+
+        <h3 class="c-h3">Scope and Awards</h3>
+        <p class="c-p">Accepted papers are presented as posters, with a subset selected for oral or spotlight talks. We give a <strong>Best Paper</strong> award and a <strong>Best Social Impact Paper</strong> award for the work that most thoughtfully addresses the societal implications of meta-agents. The workshop is in person at NeurIPS 2026 in Sydney.</p>
+
+        <h3 class="c-h3">Submission Guidelines</h3>
+        <ul class="c-guide">
+          <li><strong>Format:</strong> Submissions must be in English and use the <a href="../../assets/downloads/meta-agents-2026-camera-ready.zip" download>NeurIPS 2026 LaTeX template customized for the Meta-Agents Workshop</a>, submitted as a single PDF. The NeurIPS paper checklist is not required. Full papers are at most 9 pages of main text; short papers at most 4 pages. References and appendices do not count toward the page limit, but the main text must be self-contained.</li>
+          <li><strong>Demo track:</strong> Live demonstrations of meta-agent systems and tools, presented alongside the poster sessions.</li>
+          <li><strong>Position papers:</strong> On the governance, oversight, and societal impact of meta-agents.</li>
+          <li><strong>Responsible-use statement:</strong> Every submission includes a short statement covering the potential societal impacts of the proposed work and suggested mitigations. It is reviewed with the paper, and a missing one is grounds for desk rejection.</li>
+          <li><strong>Review-stage anonymity:</strong> The workshop uses double-blind review for initial submissions, with author names, affiliations, and acknowledgments removed and prior work cited in the third person. Accepted camera-ready papers must include author names and affiliations, as described in the <a href="#camera-ready">camera-ready instructions</a>.</li>
+          <li><strong>Non-archival:</strong> The workshop is non-archival. Papers under review elsewhere are welcome, and accepted papers may be published at other venues afterward. Work already published at NeurIPS or other archival ML venues should not be submitted.</li>
+        </ul>
+        <p class="c-p">Submissions are managed via <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/Meta-Agents" target="_blank" rel="noopener"><strong>OpenReview</strong></a> and remain private during review. All authors should maintain up-to-date OpenReview profiles for conflict-of-interest management and paper matching.</p>
+        <p class="c-p">Interested in serving as a reviewer or Area Chair (AC)? <a href="https://forms.gle/VP6CEJwmEh8jX2P46" target="_blank" rel="noopener"><strong>Self-nominate using this form</strong></a>.</p>
+
+        <h3 class="c-h3" id="camera-ready">Camera-Ready Instructions</h3>
+        <p class="c-p">Camera-ready papers are due <strong>November 20, 2026, AoE</strong>. All accepted papers must use the <a href="../../assets/downloads/meta-agents-2026-camera-ready.zip" download><strong>Meta-Agents Workshop NeurIPS 2026 LaTeX template (ZIP)</strong></a>. A <a href="../../assets/downloads/meta-agents-2026-camera-ready.pdf" target="_blank" rel="noopener"><strong>compiled example PDF</strong></a> is also available.</p>
+        <p class="c-p">The template is configured for camera-ready papers, with the Meta-Agents Workshop notice, author names and affiliations visible, and review line numbers removed. Keep the <code>final</code> option enabled, restore any author-identifying information and acknowledgments removed for review, and include the required responsible-use statement. The NeurIPS main-conference paper checklist is not required. Upload a <strong>single PDF</strong>, including references and any appendices, through <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/Meta-Agents" target="_blank" rel="noopener">OpenReview</a>.</p>
+        <p class="c-p">Full camera-ready papers may contain at most <strong>10 pages</strong> of main text, including figures and tables; short camera-ready papers may contain at most <strong>5 pages</strong>. References and appendices do not count toward these limits, but the main text must be self-contained. For initial submissions, the page limits above apply.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="dates" class="tinted">
+    <div class="wrap reveal">
+      <h2 class="stitle">Important Dates</h2>
+      <svg class="divider" viewBox="0 0 170 22" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="85" cy="11" r="7" fill="none" stroke="#a5762d" stroke-width="2.2"/><circle cx="85" cy="11" r="2.6" fill="#a5762d" stroke="none"/><path d="M 20 11 L 70 11 M 100 11 L 150 11" stroke="#1d5c63" stroke-width="2.2" stroke-dasharray="1 8"/><path d="M 20 7 L 20 15 M 150 7 L 150 15" stroke="#1d5c63" stroke-width="2.2"/></g></svg>
+      <div class="narrow">
+        <ul class="c-guide dates-list">
+          <li><span>Submission deadline (extended)</span><span class="d-val">September 5, 2026</span></li>
+          <li><span>Author notification</span><span class="d-val">on or before September 29, 2026</span></li>
+          <li><span>Camera-ready deadline</span><span class="d-val">November 20, 2026</span></li>
+          <li><span>Workshop day</span><span class="d-val">Friday, December 11, 2026 (Sydney)</span></li>
+        </ul>
+        <p class="c-note">All deadlines are 23:59 <a href="https://time.is/Anywhere_on_Earth" target="_blank" rel="noopener">Anywhere on Earth (AoE)</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap reveal">
+      <h2 class="stitle">Schedule</h2>
+      <svg class="divider" viewBox="0 0 170 22" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="85" cy="11" r="7" fill="none" stroke="#a5762d" stroke-width="2.2"/><circle cx="85" cy="11" r="2.6" fill="#a5762d" stroke="none"/><path d="M 20 11 L 70 11 M 100 11 L 150 11" stroke="#1d5c63" stroke-width="2.2" stroke-dasharray="1 8"/><path d="M 20 7 L 20 15 M 150 7 L 150 15" stroke="#1d5c63" stroke-width="2.2"/></g></svg>
+      <div class="narrow" style="max-width: 900px;">
+        <p class="c-p c-center">Friday, December 11, 2026 &middot; Sydney time (AEDT). All invited talks include Q&amp;A.</p>
+        <div class="sched-scroll">
+          <table class="sched">
+            <thead>
+              <tr><th>Time (AEDT)</th><th>Session</th><th>Speaker</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="time">09:00 - 09:10</td><td>Opening Remarks</td><td>Organizers</td></tr>
+              <tr><td class="time">09:10 - 09:35</td><td>Invited Talk 1</td><td>Graham Neubig (Carnegie Mellon University) <strong style="color: var(--bronze);">(online)</strong><br><i>Recursive Agent Optimization</i><details><summary>Abstract</summary><p class="talk-abs">Recursive Agent Optimization (RAO) is a reinforcement learning approach for training recursive agents: agents that can spawn and delegate sub-tasks to new instantiations of themselves recursively. Recursive agents implement an inference-time scaling algorithm that naturally allows agents to scale to longer contexts and generalize to more difficult problems via divide-and-conquer. RAO provides a method to train models to best take advantage of such recursive inference, teaching agents when and how to delegate and communicate. We find that recursive agents trained in this way enjoy better training efficiency, can scale to tasks that go beyond the model's context window, generalize to tasks much harder than the ones the agent was trained on, and can enjoy reduced wall-clock time compared to single-agent systems.</p></details></td></tr>
+              <tr><td class="time">09:35 - 10:20</td><td>Oral Session 1</td><td><ul><li><strong>09:35</strong> <a href="https://neurips.cc/virtual/2026/169885">Studying Without a Syllabus: Task-Agnostic Environment Preprocessing</a></li><li><strong>09:50</strong> <a href="https://neurips.cc/virtual/2026/169828">Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity</a></li><li><strong>10:05</strong> <a href="https://neurips.cc/virtual/2026/169871">Competing at Every Price Point with Agentic Evolution over a Menu of LLMs</a></li></ul></td></tr>
+              <tr class="break-row"><td class="time">10:20 - 10:40</td><td colspan="2">Coffee Break</td></tr>
+              <tr><td class="time">10:40 - 11:05</td><td>Invited Talk 2</td><td>Chelsea Finn (Stanford University) <strong style="color: var(--bronze);">(online)</strong><br><i>Text as a Medium for Cumulative Learning</i></td></tr>
+              <tr><td class="time">11:05 - 11:30</td><td>Invited Talk 3</td><td>Darvin Yi (Scale AI)<br><i>Introducing RSI-Bench</i><details><summary>Abstract</summary><p class="talk-abs">Recursive self-improvement requires AI systems that can carry out AI research. This includes proposing a change to a model or training pipeline, testing it, judging whether it worked, and repeating that cycle again and again. RSI Bench measures this directly with 45 open-ended research tasks contributed by 50+ researchers across ten areas of model development, from pre-training and architecture to inference, evaluation and alignment. Each task gives an agent a working baseline, a validation script and up to 12 H100-hours; a separate grader scores the submission on held-out data, and every task passes red-team trials before it enters. Across 13 frontier models and 1,749 attempts, the best model closes about 30% of the gap between baseline and theoretical best; on the 26 tasks with October results, the best score rose from 18 to 28 points in two months. Trajectory analysis reveals agents change methods rather than tune knobs, but their validation results overstate the hidden test, weaker models stop early because they wrongly judge the work done, and most failures are research judgment (strategy, stopping, experiment design) rather than coding.</p></details></td></tr>
+              <tr class="poster-row"><td class="time">11:30 - 12:30</td><td colspan="2"><details><summary>Poster &amp; Demo Session 1 · 51 papers</summary><ul>
+<li><a href="https://neurips.cc/virtual/2026/169893">A communication protocol for self-programmed agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169827">Adapting the Interface, Not the Model: Runtime Harness Adaptation for Deterministic LLM Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169800">agent-vitals: Section-Level Interpretability Under Harness Evolution</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169841">Aggregate Evidence, Not Decisions: Detection Limits and Design Rules for Meta-Agent Oversight</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169851">AISPA: User-Centric System Prompt Auditing for Large Language Model Applications</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169861">Are Your Agents Ready to Evolve? Assessing Evolution-Readiness in Agents Through Paired Safety and Utility Scoring</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169829">Automated Design of Graph Search Strategies for Algorithmic Optimization</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169831">Benchmarking Long-Horizon Agents with Checkpointed Exploration in NetHack</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169817">CAFE: SELF-IMPROVING SEARCH AGENTS NEED CO-EVOLVING FEEDBACK</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169823">Can a Meta-Agent Choose the Safer Branch? A Controlled Audit of Pre-Commit Fork Selection</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169812">Challenge-Aware Knowledge Recruitment with Meta-Agent Supervision for Medical Multi-Agent Reasoning</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/181888">Competing at Every Price Point with Agentic Evolution over a Menu of LLMs</a> <small>(also an oral)</small></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169880">Conservative Meta-Agent Search: Architecture Adaptation under Non-Stationarity</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169848">Curated Learning for Self Improving Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169832">Does Search Strategy Matter? A Study of Orchestration in LLM GPU Kernel Optimization</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169874">Dream-RSI: Off-Policy Meta-Learning for Recursive Self-Improvement</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169840">Fine, I'll Do Something Else: Unsafe Shortcuts and Brittle Compliance in AI Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169896">FormalClaw: Reliable Agent Communication through Verification-Grounded Protocol</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169856">From Static Filters to Adaptive Gates: Co-Evolving Synthetic Validation Gates and Harnesses in Meta-Harness Optimization</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169805">FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169863">Group-Evolving Agents: Open-Ended Self-Improvement via Experience Sharing</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/181887">Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity</a> <small>(also an oral)</small></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169853">Harness for Inference-Time Alignment over Execution Trajectories</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169846">Hierarchical Experimentalist Agents: Learning Skills to Self-Improve In-Context via Experimentation</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169854">HyperSkill: Self-Evolving LLM Agents via Hypergraph-Structured Skill Memory</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169867">Learning When to Plan: Efficiently Allocating Test-Time Compute for LLM Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169894">LinguaInterpreter: An Auditable Meta-Agent for Autonomous ML Engineering</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/179730">Managerial Meta-Agent Repairs for Confirmed Recurring Errors Should Trigger Review of Earlier Decisions</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169847">Meta-Harness Adaptation for Evolving Fast Graph Algorithms</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169875">Mos'ka: A Simple and Small Agent That Orchestrates Small and Not-So-Small Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169820">Naive Prompt Optimization: Rethinking the Need for Complex Prompt Search</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169857">Only as Safe as the Weakest Agent: A Break That Appears Only When the System Is Multi-Agent</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169807">OpenMLE: Training Evolutionary MLE Agents toward Recursive Self-Improvement</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169872">PostTrainBench0: Can LLM Agents Automate LLM Post-Training Without Gradients?</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169802">Prime Agent: A Self-Improving RLM Harness</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169883">Role-Decomposed Multi-Agent LLM Training with Cross-Agent Learning Signals</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169814">Route, Don’t Overload: Large Tool Spaces Are a Cost Problem, and the Payoff of Subagents Depends on the Model</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169858">RSIHub: A Composable Framework for Agent-Evolution Methods</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169808">Selective and Hybrid-State Communication for Latent Multi-Agent Systems</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169810">Steward Meta-Agents---Organizational-Science Design Principles for Agents that Manage Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169866">Stress-Testing Behavioral Alignment Across Stakes and Action Representations in Games Between AI Assistants</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/181886">Studying Without a Syllabus: Task-Agnostic Environment Preprocessing</a> <small>(also an oral)</small></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169865">TANGO: Task-Adaptive Multi-Agent Orchestration with Information routing and structured memory</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169813">The Cognitive Firm: Authority, Independence, and Control in Organizations of Humans and AI Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169843">The Operating Point Moves More Than the Ranking</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169869">The Verifier Gap: A Model-Free Audit Predicts Reward Hacking Before Training</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169833">VideoHarness-RSI: Recursive Harness Self-Improvement for Long-Video Understanding with Frozen Vision-Language Models</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169859">When Agents Slow Down: Understanding LLM Agents’ Test-Time Strategies via Elo-per-token Analysis</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169892">When Parallelism Pays Off: Cohesion-Aware Task Partitioning for Multi-Agent Coding</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169801">When Verification Becomes a Training Signal: Reward-Hacking Propagation in Multi-Agent Systems</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169804">Where Feedback Enters: An Artifact-Grounded Audit of a Production Meta-Agent Loop</a></li>
+                </ul></details></td></tr>
+              <tr class="break-row"><td class="time">12:00 - 13:00</td><td colspan="2">Attendee Lunch Window</td></tr>
+              <tr><td class="time">13:00 - 13:25</td><td>Invited Talk 4</td><td>Bo Li (University of Illinois Urbana-Champaign)<br><i>Closing the Safety Loop: Toward Trustworthy, Self-Improving Secure and Safe AI Agents</i><details><summary>Abstract</summary><p class="talk-abs">As AI agents become increasingly autonomous, their ability to reason, plan, and act in complex environments brings new challenges for security and safety. Indirect prompt injection, agent poisoning, and malicious tools can lead to policy violations and unsafe actions. A central challenge is therefore how to enable agents to adapt and improve while maintaining safe, policy-compliant behavior.</p><p class="talk-abs">In this talk, I will present a unified framework that connects adversarial evaluation, runtime protection, and agent self-improvement, with safety certification as a guiding objective. I will introduce DTap, a unified platform that combines diverse high-fidelity agentic environments with automated red teaming to systematically assess agent robustness across adversarial scenarios. The vulnerabilities uncovered through this process provide actionable feedback for strengthening agent defenses. I will then present an agentic guardrail framework that reasons over execution trajectories and dynamically synthesizes verifiable safety constraints to enforce policy-compliant behavior. Together, these approaches establish a continuous feedback loop: adversarial testing exposes weaknesses, runtime monitoring provides insight into agent behavior, and both inform improvements to agent defenses as threats evolve.</p><p class="talk-abs">To assess progress toward trustworthy autonomy, I will also introduce a unified pipeline for evaluating agent security across realistic web environments and safety-critical tasks, providing a foundation for standardized safety certification, and therefore providing certified runtime safety protection solutions. By connecting vulnerability discovery, policy enforcement, and adaptive defense, we try to identify a path toward self-improving agents whose growing autonomy is supported by systematic evaluation and increasingly rigorous safety assurance.</p></details></td></tr>
+              <tr><td class="time">13:25 - 14:10</td><td>Oral Session 2</td><td><ul><li><strong>13:25</strong> <a href="https://neurips.cc/virtual/2026/169834">EAU: A Meta-Agent for Environment-Agent-User Co-evolution</a></li><li><strong>13:40</strong> <a href="https://neurips.cc/virtual/2026/169873">RLVR from Within: Learning to Ask to Elicit Intrinsic Rewards for Test-Time Reasoning</a></li><li><strong>13:55</strong> <a href="https://neurips.cc/virtual/2026/169811">Search Pathology Diagnosis for Automated Discovery</a></li></ul></td></tr>
+              <tr class="break-row"><td class="time">14:10 - 14:30</td><td colspan="2">Coffee Break</td></tr>
+              <tr><td class="time">14:30 - 14:55</td><td>Invited Talk 5</td><td>Yuandong Tian (Recursive)<br><i>AI Building AI: Progress Toward Recursive Self-Improvement</i></td></tr>
+              <tr><td class="time">14:55 - 15:40</td><td>Panel Discussion</td><td><strong>Governance of Meta-Agents</strong>: Jenny Zhang, Chen Sun, Jess Bergs, Rishi Bommasani, and Yi Tay. <strong>Moderator:</strong> Christopher D. Manning</td></tr>
+              <tr class="poster-row"><td class="time">15:40 - 16:40</td><td colspan="2"><details><summary>Poster &amp; Demo Session 2 · 50 papers</summary><ul>
+<li><a href="https://neurips.cc/virtual/2026/169815">A Case Study in Assuring AI-Written Software</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169844">A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169830">Agentic Memory Engineering: Learning Programmatic Memory for Web Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169870">Agents unlock new capabilities through Switching LoRA Adapters as a Tool (SLAaaT)</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169836">AIM: Adversarial Interface Manipulation</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169824">Authority Attenuation: Structural Invariants for Meta-Agent Oversight</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169826">Automating Auditing Games of Sandbagging</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169849">Behavior Cue Reasoning: Monitorable Reasoning Improves Efficiency and Safety through Oversight</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169821">Breadth or Depth? Toward Adaptive Search in Reflective Prompt Optimization</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169818">Can Agents Learn from Their Own Interactions? Bootstrapping Strategic Memory from Self-Play</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169835">Confidence Is Not a Stopping Rule: What a Self-Refinement Harness Can Observe About Its Own Progress</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169842">Constraint Satisfaction Is Not Correctness: Instruction-Blind Rewards for Meta-Agent Supervision</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169897">CrewForge: LLM-Forged Crews Measured Against Human-Forged Crews on the Chessboard</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169868">DIVERGE: Closed-Loop Semantic Routing for Creative Agent Populations</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169882">Do LLMs Have Research Taste? An Analysis Using BoLeBench</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169864">Drift-Aware Meta-Agent Training for Long-Horizon LLM Multi-Agent Coordination</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/181889">EAU: A Meta-Agent for Environment-Agent-User Co-evolution</a> <small>(also an oral)</small></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169876">Evidence-Gated Bi-Level Autoresearch Across Models, Agents, and Systems</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169860">From AutoResearch to Continual AutoResearch: Do Agents Learn Across Tasks?</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169888">From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169884">From Supergraphs to Small Teams: Contrastive Attribution for Multi-Agent Topology Search</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169895">Graph-Attentive Meta-Agents for Supervising Serverless Worker-Agent Pools</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169855">Habitats: A Framework for Open-Ended Evolution of Agent Objectives</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169879">HarnessEvolve: Learning from Reference Trajectories for Reliable Agent Self-Evolution</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169806">Justified Autonomy: Decision-Level Warrants for Meta-Agent Harnesses over Authority-Signed Knowledge Property Graphs</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169809">LLMs Improving LLMs: Agentic Discovery for Test-Time Scaling</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169898">Meta-Delta: Evolving Knowledge through Global Revision for LLM-Driven Optimization</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169839">MetaEvoForge: Learning to Improve Agents Faster Across Task Environments</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169887">MetaShare: Failure-Aware Collective Self-Improvement for Open-Ended Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169877">Multi-Agent Computer Use</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169816">Nominal Controls Are Not Controls: Rollback, Sign-off, and Oversight for Meta-Agent Systems</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169797">Open Problems in LLM Self-Prediction</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169886">Ouroboros: A Self-Developing Coding Harness with Reviewed Core Evolution</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169845">Reciprocal Wireheading Undermines Alignment Properties in Multi-Agent LLMs Evaluations</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169890">ReDS: Reactive DSL Synthesis with Large Language Models for Programming by Example</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169822">RLPE: Teaching LLMs to Prompt with Reinforcement Learning</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/181890">RLVR from Within: Learning to Ask to Elicit Intrinsic Rewards for Test-Time Reasoning</a> <small>(also an oral)</small></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169796">Routing Messages by What Teammates Know for Embodied Multi-Agent Cooperation</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169881">SAEScientist-Bench: Can AI Agents Conduct Autonomous SAE Interpretability Research?</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/181891">Search Pathology Diagnosis for Automated Discovery</a> <small>(also an oral)</small></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169837">Self-Evolving Defense: Continual Security Policy Learning for LLM Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169799">Spine-Branch Coordination for Multi-agent Computer Use</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169862">SWO: Structured Workflow Optimization for Self-Improving AI Agent</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169819">The Effects of Minibatches on Automatic Prompt Optimization</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169850">The Second Agent: Controlled Experiments on Recursive Delegation in Coding Agents</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169891">UnitBoost: Managing Compound LLM Systems with a Merge Operator, Not a Model</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169838">VerifierContractBench: Auditing Safety Regressions in Meta-Agent-Optimized Verifiers</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169889">When Does Reflection Beat Reinforcement? Composing Prompt Evolution with Policy Gradients in Compound Agent Systems</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169852">You Won't Believe This Click: Content Rewriting for Agentic Choice</a></li>
+                  <li><a href="https://neurips.cc/virtual/2026/169798">Zero: A Meta-Agent for Mathematical Research</a></li>
+                </ul></details></td></tr>
+              <tr><td class="time">16:40 - 17:00</td><td>Awards &amp; Closing Remarks</td><td>Christopher D. Manning &amp; organizers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="organizers">
+    <div class="wrap reveal">
+      <h2 class="stitle">Organizers</h2>
+      <svg class="divider" viewBox="0 0 170 22" aria-hidden="true"><g fill="none" stroke-linecap="round"><circle cx="85" cy="11" r="7" fill="none" stroke="#a5762d" stroke-width="2.2"/><circle cx="85" cy="11" r="2.6" fill="#a5762d" stroke="none"/><path d="M 20 11 L 70 11 M 100 11 L 150 11" stroke="#1d5c63" stroke-width="2.2" stroke-dasharray="1 8"/><path d="M 20 7 L 20 15 M 150 7 L 150 15" stroke="#1d5c63" stroke-width="2.2"/></g></svg>
+      <div class="narrow">
+        <p class="c-p c-center">This workshop is organized and advised by</p>
+        <div class="people">
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/simon_yu.jpeg" alt="Simon Yu" /><div class="p-name"><a href="https://simonucl.github.io/" target="_blank" rel="noopener">Simon Yu</a></div><div class="p-affil">Northeastern University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/dilara_soylu.jpg" alt="Dilara Soylu" /><div class="p-name"><a href="https://dilarasoylu.github.io/" target="_blank" rel="noopener">Dilara Soylu</a></div><div class="p-affil">Stanford University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/derek_chong.png" alt="Derek Chong" /><div class="p-name"><a href="https://nlp.stanford.edu/~derekch/" target="_blank" rel="noopener">Derek Chong</a></div><div class="p-affil">Stanford University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/ananjan_nandi.jpg" alt="Ananjan Nandi" /><div class="p-name"><a href="https://ananjan-nandi-9.github.io/" target="_blank" rel="noopener">Ananjan Nandi</a></div><div class="p-affil">Stanford University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/apurva_gandhi.jpg" alt="Apurva Gandhi" /><div class="p-name"><a href="https://apga.github.io/" target="_blank" rel="noopener">Apurva Gandhi</a></div><div class="p-affil">Carnegie Mellon University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/jiuding_sun.png" alt="Jiuding Sun" /><div class="p-name"><a href="https://jiudingsun01.github.io/" target="_blank" rel="noopener">Jiuding Sun</a></div><div class="p-affil">Stanford University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/organizers/zichen_liu.jpg" alt="Zichen Liu" /><div class="p-name"><a href="https://lkevinzc.github.io/" target="_blank" rel="noopener">Zichen Liu</a></div><div class="p-affil">Google DeepMind</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/advisors/manning.jpg" alt="Christopher D. Manning" /><div class="p-name"><a href="https://nlp.stanford.edu/~manning/" target="_blank" rel="noopener">Christopher D. Manning</a></div><div class="p-affil">Stanford University</div></div>
+          <div class="person"><img class="avatar" src="../../assets/img/advisors/weiyan_shi.jpg" alt="Weiyan Shi" /><div class="p-name"><a href="https://wyshi.github.io/" target="_blank" rel="noopener">Weiyan Shi</a></div><div class="p-affil">Northeastern University</div></div>
+        </div>
+        <div class="sponsor-block">
+          <h3>Sponsored by</h3>
+          <div class="sponsor-row">
+            <a href="https://scale.com/" target="_blank" rel="noopener"><img src="../../assets/img/sponsors/scale_ai.svg" alt="Scale AI" /></a>
+            <a href="https://about.meta.com/" target="_blank" rel="noopener"><img src="../../assets/img/meta_logo.png" alt="Meta" /></a>
+            <a href="https://e2b.dev/" target="_blank" rel="noopener"><img src="../../assets/img/sponsors/e2b_logo_black.png" alt="E2B" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale-sec" id="finale-sec">
+    <div class="finale-pin">
+    <div class="finale-wrap">
+      <svg id="finale" class="finale-svg" viewBox="0 0 1200 430" aria-label="Line drawing of Sydney at dusk: the city skyline with Sydney Tower, a ferris wheel by the harbour, a tugboat, and a kangaroo coach with a joey in its pouch, with a delivery drone flying away">
+        <!-- moon and stars -->
+        <path d="M 1096 52 A 34 34 0 1 0 1126 106 A 27 27 0 1 1 1096 52" />
+        <path d="M 950 70 Q 952 78 960 80 Q 952 82 950 90 Q 948 82 940 80 Q 948 78 950 70" />
+        <path d="M 1020 130 Q 1021 136 1027 137 Q 1021 138 1020 144 Q 1019 138 1013 137 Q 1019 136 1020 130" />
+        <path d="M 870 46 Q 871 52 877 53 Q 871 54 870 60 Q 869 54 863 53 Q 869 52 870 46" />
+        <path d="M 1160 140 Q 1161 146 1167 147 Q 1161 148 1160 154 Q 1159 148 1153 147 Q 1159 146 1160 140" />
+        <!-- clouds -->
+        <path d="M 130 96 Q 138 78 160 80 Q 170 64 194 68 Q 216 62 224 78 Q 242 78 236 94 Q 184 100 130 96" />
+        <path d="M 430 58 Q 438 44 454 47 Q 462 34 480 39 Q 496 36 500 50 Q 510 52 505 62 Q 468 66 430 58" />
+        <!-- city skyline, left to right -->
+        <path d="M 40 372 L 40 302 L 92 302 L 92 372" />
+        <path d="M 52 316 L 80 316 M 52 330 L 80 330 M 52 344 L 80 344" />
+        <path d="M 104 372 L 104 256 L 152 256 L 152 372 M 128 256 L 128 240" />
+        <path d="M 114 272 L 142 272 M 114 288 L 142 288 M 114 304 L 142 304 M 114 320 L 142 320" />
+        <path d="M 164 372 L 164 284 L 188 284 L 188 252 L 222 252 L 222 372" />
+        <path d="M 196 266 L 214 266 M 196 280 L 214 280 M 172 298 L 214 298 M 172 314 L 214 314" />
+        <!-- Sydney Tower: shaft, turret, spire -->
+        <path d="M 272 372 L 276 208 M 290 372 L 286 208" />
+        <path d="M 276 208 L 258 198 L 256 174 L 268 156 L 294 156 L 306 174 L 304 198 L 286 208" />
+        <path d="M 258 190 L 304 190 M 258 174 L 304 174" />
+        <path d="M 281 156 L 281 98 M 281 98 L 291 103 L 281 108" />
+        <path d="M 262 372 L 300 372 M 268 356 L 294 356" />
+        <!-- more towers behind -->
+        <path d="M 330 372 L 330 268 L 378 268 L 378 372" />
+        <path d="M 340 284 L 368 284 M 340 300 L 368 300 M 340 316 L 368 316" />
+        <path d="M 390 372 L 390 240 L 400 228 L 442 228 L 452 240 L 452 372" />
+        <path d="M 402 246 L 440 246 M 402 262 L 440 262 M 402 278 L 440 278 M 402 294 L 440 294" />
+        <path d="M 464 372 L 464 306 L 520 306 L 520 372 M 486 306 L 486 292 L 498 292 L 498 306" />
+        <!-- ferris wheel by the harbour -->
+        <path d="M 640 229 a 56 56 0 1 0 0.1 0" />
+        <path d="M 640 279 a 6 6 0 1 0 0.1 0" />
+        <path d="M 640 279 L 640 229 M 640 285 L 688 257 M 640 287 L 688 313 M 640 291 L 640 341 M 640 287 L 592 313 M 640 285 L 592 257" />
+        <path d="M 632 221 L 648 221 M 693 250 L 700 264 M 693 320 L 700 306 M 632 349 L 648 349 M 580 250 L 587 264 M 580 320 L 587 306" />
+        <path d="M 640 291 L 614 372 M 640 291 L 666 372 M 606 372 L 674 372" />
+        <!-- tugboat on the harbour -->
+        <path d="M 800 370 L 808 354 L 902 354 L 912 370 L 800 370" />
+        <path d="M 830 354 L 830 338 L 874 338 L 874 354" />
+        <path d="M 838 346 L 846 346 M 854 346 L 862 346" />
+        <path d="M 858 338 L 858 326 L 868 326 L 868 338" />
+        <path d="M 866 318 a 4 4 0 1 0 0.1 0 M 874 306 a 5 5 0 1 0 0.1 0" />
+        <path d="M 766 378 L 796 378 M 916 378 L 948 378" />
+        <!-- the kangaroo coach arrives -->
+        <path d="M 1047 238 a 13 13 0 1 0 0.1 0" />
+        <path d="M 1041 240 L 1034 220 L 1044 237 M 1053 238 L 1057 218 L 1061 237" />
+        <path d="M 1036 250 Q 1024 255 1035 261 M 1042 248 a 1.8 1.8 0 1 0 0.1 0" />
+        <path d="M 1057 260 C 1078 272 1090 300 1090 330 C 1090 348 1084 362 1074 370" />
+        <path d="M 1040 263 C 1030 280 1026 300 1028 320 C 1030 342 1038 360 1050 370" />
+        <path d="M 1082 356 C 1104 362 1126 356 1138 340 C 1144 332 1146 322 1144 314" />
+        <path d="M 1086 330 C 1076 334 1068 344 1066 356 M 1066 356 C 1058 366 1042 371 1024 371" />
+        <path d="M 1052 270 C 1060 276 1062 288 1056 298" />
+        <!-- with a joey and its checklist in the pouch -->
+        <path d="M 1030 316 Q 1050 336 1072 320" />
+        <path d="M 1046 306 a 8.5 8.5 0 1 0 0.1 0" />
+        <path d="M 1040 308 L 1035 296 M 1052 306 L 1055 294 M 1043 312 a 1.5 1.5 0 1 0 0.1 0" />
+        <path d="M 1038 316 Q 1032 319 1038 322" />
+        <path d="M 1056 312 L 1070 308 L 1074 324 L 1060 328 L 1056 312 M 1060 316 L 1068 314 M 1061 320 L 1069 318 M 1062 324 L 1066 323" />
+        <!-- ground and water -->
+        <path d="M 20 372 L 1180 372" />
+        <path d="M 560 396 L 700 396 M 760 402 L 880 402 M 920 392 L 1030 392 M 1070 400 L 1160 400" />
+        <path d="M 600 386 L 660 386 M 820 388 L 900 388 M 1060 386 L 1120 386" />
+        <!-- the delivery drone (flies off at the end) -->
+        <g id="drone">
+          <path d="M 1042 176 L 1074 176 L 1068 186 L 1048 186 L 1042 176" />
+          <path d="M 1048 176 L 1040 166 M 1068 176 L 1076 166 M 1032 166 L 1048 166 M 1068 166 L 1084 166" />
+          <path d="M 1058 186 L 1058 194 M 1051 194 L 1065 194 L 1065 203 L 1051 203 L 1051 194" />
+        </g>
+      </svg>
+      <p class="finale-cap">Every agent brings a manager. See you in Sydney. 🦘</p>
+    </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div class="t">Managing Agents that Manage Agents</div>
+    <div class="s">NeurIPS 2026 Workshop · Sydney, Australia · Friday, December 11, 2026</div>
+    <p class="reach">Questions about the workshop, submissions, or sponsorship?<br />
+      <a href="mailto:meta-agents-workshop@googlegroups.com">meta-agents-workshop@googlegroups.com</a></p>
+    <p class="soc"><a href="https://x.com/MetaAgentWkshop" target="_blank" rel="noopener">@MetaAgentWkshop on X</a> · <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/Meta-Agents" target="_blank" rel="noopener">OpenReview</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Fade-up section reveals
+      var revealed = document.querySelectorAll('.reveal');
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        revealed.forEach(function (el) { io.observe(el); });
+      } else {
+        revealed.forEach(function (el) { el.classList.add('on'); });
+      }
+
+      // Scroll-driven line drawing of the Sydney finale
+      var svg = document.getElementById('finale');
+      var drone = document.getElementById('drone');
+      var paths = Array.prototype.slice.call(svg.querySelectorAll('path'));
+      var lens = paths.map(function (p) { return p.getTotalLength(); });
+      var total = lens.reduce(function (a, b) { return a + b; }, 0);
+
+      if (reduce) return; // leave the drawing fully visible
+
+      paths.forEach(function (p, i) {
+        p.style.strokeDasharray = lens[i] + ' ' + lens[i];
+        p.style.strokeDashoffset = lens[i];
+      });
+
+      var ticking = false;
+      function draw() {
+        ticking = false;
+        var sec = document.getElementById('finale-sec');
+        var sr = sec.getBoundingClientRect();
+        var vh = window.innerHeight;
+        // drawing begins the moment the section enters the viewport, keeps
+        // going while the stage is pinned, and the drone takes the last stretch
+        var stage = document.querySelector('.finale-pin');
+        var pinSpan = sr.height - stage.offsetHeight;
+        var y = vh - sr.top;
+        // first strokes appear once the canvas reaches mid-viewport,
+        // then the drawing runs through 80% of the pinned stretch
+        var startY = vh * 0.5;
+        var drawSpan = vh * 0.28 + pinSpan * 0.8;
+        var progress = Math.max(0, Math.min(1, (y - startY) / drawSpan));
+        var drawn = progress * total;
+        for (var i = 0; i < paths.length; i++) {
+          var take = Math.max(0, Math.min(lens[i], drawn));
+          paths[i].style.strokeDashoffset = lens[i] - take;
+          drawn -= take;
+        }
+        var fly = Math.max(0, Math.min(1, (y - startY - drawSpan * 0.96) / (pinSpan * 0.2)));
+        var r = svg.getBoundingClientRect();
+        var scale = r.width / 1200;
+        var toEdge = (window.innerWidth - r.left) / scale - 1032 + 30; // svg-units from the drone to past the window edge
+        drone.setAttribute('transform', 'translate(' + (fly * toEdge) + ' ' + (-fly * 60) + ')');
+      }
+      function onScroll() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(draw); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      draw();
+    })();
+  </script>
+</body>
+</html>
