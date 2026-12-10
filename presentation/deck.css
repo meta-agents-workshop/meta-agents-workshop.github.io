@@ -74,8 +74,11 @@ p { margin:0; }
 .lcard { align-items:center; justify-content:center; padding:56px 32px; background:#FCFDFC; border:2px solid #D5DDD8; }
 .logo { width:400px; height:100px; object-fit:contain; }
 .mlogo { position:absolute; right:128px; top:30px; width:180px; height:180px; border-radius:50%; object-fit:cover; }
-section.cover { padding:128px; }
-.cover .stack { height:824px; }
+section.cover { padding:88px 128px 92px; }
+.cover .stack { height:900px; }
+.cbrand { display:flex; align-items:center; gap:18px; }
+.cbrand svg { width:48px; height:auto; fill:#004D2A; flex:none; }
+.cbrand span { font-family:'Newsreader', Georgia, serif; font-size:40px; line-height:1; font-weight:500; letter-spacing:-0.8px; color:#152E2B; }
 .cover .top { flex:1; }
 .cover h1 { font-size:112px; }
 .clogo { width:440px; height:440px; border-radius:50%; object-fit:cover; }
@@ -122,6 +125,7 @@ section.reveal { padding:0; background:#06281A url(../assets/img/golden_gate_bri
 .rname { font-family:'Newsreader', Georgia, serif; font-size:92px; line-height:1.05; font-weight:500; letter-spacing:-2px; color:#F0C36D; }
 .rsub { font-size:36px; font-weight:600; color:#DCEBE3; margin-top:18px; }
 .rfrom { position:absolute; left:0; right:0; bottom:56px; text-align:center; font-size:28px; color:#DCEBE3; }
+.rfrom strong { color:#F0C36D; font-weight:700; }
 .rcredit { position:absolute; right:28px; bottom:18px; font-size:16px; color:#DCEBE3; opacity:.75; }
 section.asri { padding:110px 128px 80px; background:#FFFFFF; color:#152E2B; display:flex; flex-direction:column; justify-content:space-between; }
 .alock { display:flex; align-items:center; gap:28px; }
@@ -135,9 +139,26 @@ section.asri { padding:110px 128px 80px; background:#FFFFFF; color:#152E2B; disp
 #stage > section.asri.on { display:flex; }
 .arow { flex:1; display:flex; align-items:center; justify-content:space-between; gap:72px; }
 .arow .abody { flex:1; }
+.aqrcol { flex:none; display:flex; flex-direction:column; align-items:center; gap:18px; }
 .aqr { width:400px; height:400px; flex:none; fill:#004D2A; }
+.aqrcap { font-size:24px; font-weight:600; color:#52645F; }
 .crow { display:flex; align-items:center; gap:96px; }
 .clist { flex:1; }
+#community .item { padding:20px 0; gap:8px; }
+#community .link { font-size:40px; }
+.clab { display:flex; align-items:center; gap:12px; }
+.cmark { width:26px; height:auto; fill:#A9D3BF; flex:none; }
 .cqr { flex:none; display:flex; flex-direction:column; align-items:center; gap:18px; }
 .dqr { width:340px; height:340px; fill:#0B4A30; }
 .cqr p { font-size:26px; font-weight:600; color:#DCEBE3; }
+.hlinks { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.hcard { background:#EBF0EC; border:2px solid #D5DDD8; border-radius:16px; padding:24px 32px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.accent .hcard { background:#FCFDFC; }
+.htext { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.hhead { display:flex; align-items:center; gap:12px; }
+.hmark { width:28px; height:auto; fill:#004D2A; flex:none; }
+.hlabel { font-size:24px; font-weight:700; color:#0B4A30; }
+.hurl { font-size:38px; font-weight:700; letter-spacing:-0.8px; line-height:1.15; color:#17251F; }
+.hsub { font-size:23px; line-height:1.35; color:#4F5B55; }
+.hqr { width:196px; height:196px; flex:none; fill:#0B4A30; border-radius:10px; }
+.hqr-asri { fill:#004D2A; }
