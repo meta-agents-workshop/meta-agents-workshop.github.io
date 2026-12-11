@@ -162,3 +162,14 @@ section.asri { padding:110px 128px 80px; background:#FFFFFF; color:#152E2B; disp
 .hsub { font-size:23px; line-height:1.35; color:#4F5B55; }
 .hqr { width:196px; height:196px; flex:none; fill:#0B4A30; border-radius:10px; }
 .hqr-asri { fill:#004D2A; }
+.awlabel { font-size:44px; font-weight:700; letter-spacing:-0.5px; color:#F0C36D; margin-top:26px; }
+.award h1.awtitle { font-size:84px; line-height:1.08; font-weight:600; letter-spacing:-1.5px; max-width:1560px; }
+.award .lead { margin-top:14px; }
+.tfaces { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 56px; margin-top:28px; }
+.tface { width:360px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; }
+.tface img { width:176px; height:176px; object-fit:cover; border-radius:50%; border:4px solid #F0C36D; margin-bottom:10px; }
+.tfaces.duo { gap:120px; margin-top:56px; }
+.tface.lead2 { width:640px; }
+.tface.lead2 img { width:340px; height:340px; border-width:6px; margin-bottom:20px; }
+.tface.lead2 .name { font-size:48px; letter-spacing:-1px; white-space:nowrap; }
+.tface.lead2 .aff { font-size:30px; letter-spacing:0; }
